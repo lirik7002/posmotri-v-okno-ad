@@ -1,26 +1,115 @@
 <!DOCTYPE html>
+<!-- 
+  ТЕМА 2. НАСТРОЙКА СТРАНИЦЫ И МЕТА
+  html — корневой тег. Атрибут lang="ru" сообщает браузеру и поисковикам, что язык страницы — русский. 
+  Это важно для доступности (скринридеры могут выбрать правильное произношение).
+-->
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
+    <!-- 
+      Кодировка UTF-8. Без неё русские буквы превратятся в «кракозябры» (ромбики с вопросами).
+    -->
+    
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <!-- 
+      Устаревший мета-тег для Internet Explorer. Говорит использовать последнюю версию движка.
+      В современной разработке не обязателен, но часто встречается в заготовках.
+    -->
+    
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 
+      КРИТИЧЕСКИ ВАЖНЫЙ тег для адаптивности. 
+      width=device-width — ширина страницы равна ширине экрана устройства.
+      initial-scale=1.0 — начальный масштаб 100%.
+      Без этого тега мобильные браузеры показывают страницу как уменьшенную десктопную версию.
+    -->
+    
     <title>Посмотри в окно</title>
+    <!-- Текст, который отображается во вкладке браузера. Важен для SEO и удобства пользователя. -->
+    
+    <!-- 
+      Подключение стилей. 
+      Порядок важен: сначала шрифты, потом базовые стили, потом стили компонентов.
+    -->
     <link rel="stylesheet" href="./fonts/fonts.css" />
+    <!-- Шрифты (обычно через @font-face) -->
+    
     <link rel="stylesheet" href="./styles/style.css" />
+    <!-- Основные стили проекта -->
+    
     <link rel="stylesheet" href="./styles/preloader.css" />
+    <!-- Стили для анимации загрузки (прелоадера) -->
+    
     <link rel="stylesheet" href="./styles/error.css" />
+    <!-- Стили для блока с ошибкой (когда API не отвечает) -->
   </head>
+  
+  <!-- 
+    ТЕМА 4. ДОПОЛНЕНИЕ БЛОЧНОЙ МОДЕЛИ
+    Класс page на body. В CSS для него задан display: flex для центрирования всего макета.
+  -->
   <body class="page">
+    
+    <!-- 
+      ТЕМА 1. ИНТРО В СПРИНТ (Лейаут)
+      main — семантический тег, обозначающий основное содержимое страницы. 
+      Внутри него два больших блока: result (левая колонка) и content__details (правая колонка).
+    -->
     <main class="content">
+      
+      <!-- 
+        ЛЕВАЯ КОЛОНКА (Видео + Форма)
+        section — семантический тег для логически связанной группы контента.
+      -->
       <section class="result">
+        
+        <!-- 
+          ТЕМА 3. ВНЕШНИЙ ВСТРАИВАЕМЫЙ КОНТЕНТ: Видео
+          Контейнер для видео. В CSS у него задан position: relative и aspect-ratio: 16/9.
+          position: relative нужен, чтобы прелоадер (absolute) встал ровно поверх этого блока.
+        -->
         <div class="result__video-container">
+          <!-- 
+            Тег video — встраиваемый контент.
+            Атрибут controls показывает панель управления (плей, громкость, перемотка).
+            Атрибут src пустой, потому что JavaScript подставит ссылку на видео динамически.
+            Атрибут poster — картинка-заглушка до начала воспроизведения.
+            В CSS для video задан object-fit: cover, чтобы оно не сплющивалось.
+          -->
           <video src="" controls class="result__video" poster=""></video>
         </div>
+        
+        <!-- 
+          ТЕМА 8. РАЗМЕТКА ФОРМ
+          form — обертка для формы. Атрибут method не указан, так как поиск локальный (JS обрабатывает).
+        -->
         <form class="search-form">
+          
+          <!-- 
+            fieldset группирует связанные элементы (здесь — поле ввода города).
+            В CSS у fieldset сброшена стандартная рамка (border: none).
+          -->
           <fieldset class="search-form__fieldset">
+            <!-- 
+              h2 — заголовок группы. Семантика: скринридер прочитает «Город, группа».
+            -->
             <h2 class="search-form__fieldset-title">Город</h2>
+            
+            <!-- 
+              label — связывает текст с полем ввода. 
+              В данном случае инпут вложен внутрь label, поэтому клик по тексту активирует поле.
+              Класс visually-hidden на тексте скрывает его визуально, но оставляет для скринридеров.
+            -->
             <label class="search-form__label">
               <span class="search-form__label-text visually-hidden">Город</span>
+              
+              <!-- 
+                input type="text" — текстовое поле.
+                Атрибут name="city" — имя параметра, которое уйдет на сервер (если бы форма отправлялась).
+                Атрибут placeholder — текст-подсказка, исчезает при вводе.
+                В CSS заданы стили: прозрачный фон, нижняя граница, белый текст.
+              -->
               <input
                 type="text"
                 placeholder="Санкт Петербург, например"
@@ -29,19 +118,48 @@
               />
             </label>
           </fieldset>
+          
+          <!-- 
+            fieldset для группы чекбоксов «Время суток».
+          -->
           <fieldset class="search-form__fieldset">
             <h2 class="search-form__fieldset-title">Время суток</h2>
+            
+            <!-- 
+              Обертка для чекбоксов. В CSS display: flex и gap для выстраивания в ряд.
+            -->
             <div class="search-form__checkbox-list">
+              
+              <!-- 
+                ТЕМА 10. СТИЛИЗАЦИЯ ФОРМ + ТЕМА 7. ДОСТУПНОСТЬ
+                label для чекбокса «Утро».
+              -->
               <label class="search-form__label">
+                <!-- 
+                  Нативный input type="checkbox" скрыт через класс visually-hidden.
+                  Но он остается в DOM и получает фокус и состояние :checked.
+                  Атрибут name="time" — одинаковый для всех чекбоксов группы (они относятся к одному параметру).
+                  Атрибут value="morning" — значение, которое уйдет на сервер при выборе.
+                -->
                 <input
                   type="checkbox"
                   name="time"
                   value="morning"
                   class="search-form__checkbox visually-hidden"
                 />
+                
+                <!-- 
+                  Псевдочекбокс — это span, который мы стилизуем в CSS.
+                  Через ::after рисуем белый квадрат (заливку).
+                  При :checked на нативном инпуте (селектор +) заливка появляется.
+                -->
                 <span class="search-form__pseudo-checkbox"></span>
+                
+                <!-- Видимый текст чекбокса -->
                 <span class="search-form__label-text">Утро</span>
               </label>
+              
+              <!-- Аналогично для «День» -->
               <label class="search-form__label">
                 <input
                   type="checkbox"
@@ -52,6 +170,8 @@
                 <span class="search-form__pseudo-checkbox"></span>
                 <span class="search-form__label-text">День</span>
               </label>
+              
+              <!-- Аналогично для «Ночь» -->
               <label class="search-form__label">
                 <input
                   type="checkbox"
@@ -64,25 +184,58 @@
               </label>
             </div>
           </fieldset>
+          
+          <!-- 
+            ТЕМА 5. ПСЕВДОКЛАССЫ (Кнопки)
+            button type="submit" — кнопка отправки формы.
+            В CSS заданы состояния :hover, :active, :focus-visible.
+          -->
           <button type="submit" class="button search-form__submit-button">
             Найти
           </button>
         </form>
       </section>
+      
+      <!-- 
+        ПРАВАЯ КОЛОНКА (Заголовок + Карточки)
+      -->
       <section class="content__details">
+        
+        <!-- 
+          h1 — главный заголовок страницы. 
+          span.content__accent — часть заголовка «По-» выделена серым цветом.
+          <br /> — перенос строки (для визуального разбиения на три строки).
+        -->
         <h1 class="title">
           <span class="content__accent">По-</span><br />смотри<br />в окно
         </h1>
+        
+        <!-- 
+          ТЕМА 4. ДОПОЛНЕНИЕ БЛОЧНОЙ МОДЕЛИ
+          Контейнер со скроллом для карточек.
+          В CSS: height: 440px, overflow-y: auto, position: relative (для прелоадера).
+        -->
         <div class="content__list-container">
+          <!-- 
+            ul — маркированный список. В CSS list-style: none убирает точки.
+            Внутрь этого ul JavaScript будет вставлять <li> из шаблона.
+          -->
           <ul class="content__list">
-            <!-- ЗДЕСЬ ОКАЖУТСЯ ТЕМПЛЕЙТЫ КАРТОЧЕК -->
+            <!-- ЗДЕСЬ ОКАЖУТСЯ ТЕМПЛЕЙТЫ КАРТОЧЕК (JavaScript вставит их динамически) -->
           </ul>
         </div>
       </section>
     </main>
 
-    <!-- ТЕМПЛЕЙТЫ -->
+    <!-- ======================================================================
+         ТЕМА 1. ИНТРО В СПРИНТ (Работа с шаблонами)
+         ШАБЛОНЫ (TEMPLATES)
+         Теги <template> не отображаются браузером.
+         JavaScript берет разметку отсюда, подставляет данные и вставляет на страницу.
+         CSS-стили, написанные для классов внутри шаблонов, будут применяться к созданным экземплярам.
+    ====================================================================== -->
 
+    <!-- Шаблон прелоадера (анимация загрузки) -->
     <template class="preloader-template">
       <div class="preloader">
         <div class="preloader-chasing-squares">
@@ -94,28 +247,50 @@
       </div>
     </template>
 
+    <!-- 
+      Шаблон карточки видео.
+      ТЕМА 6. ГОТОВЫЙ КЕЙС: JavaScript подставит сюда title, description, thumbnail.
+      Класс .content__card-link_current добавляется к активной карточке через JS.
+    -->
     <template class="cards-list-item-template">
       <li class="content__list-item">
+        <!-- 
+          Ссылка-обертка. В CSS display: flex (текст слева, картинка справа).
+          href="#0" — заглушка, JS меняет поведение.
+        -->
         <a href="#0" class="content__card-link">
+          <!-- article — семантический тег для независимого блока контента -->
           <article class="content__video-card">
             <div class="content__video-card-description-container">
+              <!-- h2 — название города (JS подставит текст) -->
               <h2 class="content__video-card-title"></h2>
+              <!-- p — описание (JS подставит текст) -->
               <p class="content__video-card-description"></p>
             </div>
+            <!-- img — превью видео (JS подставит src и alt) -->
             <img src="" alt="" class="content__video-card-thumbnail" />
           </article>
         </a>
       </li>
     </template>
+    
+    <!-- Шаблон кнопки «Показать ещё» (JS вставляет её в конец списка, когда есть ещё видео) -->
     <template class="more-button-template">
       <button class="button more-button">Показать еще</button>
     </template>
 
+    <!-- Шаблон блока с ошибкой (когда API не отвечает или нет видео) -->
     <template class="error-template">
       <div class="error">
         <h2 class="error__title">Из этого города нет видео :(</h2>
       </div>
     </template>
+    
+    <!-- 
+      ТЕМА 3. ВНЕШНИЙ ВСТРАИВАЕМЫЙ КОНТЕНТ: API
+      Подключение скрипта. Он отвечает за запросы к API, отрисовку карточек, обработку кликов и ошибок.
+      Скрипт подключается в конце body, чтобы DOM был полностью загружен до его выполнения.
+    -->
     <script src="./scripts/script.js"></script>
   </body>
 </html>
