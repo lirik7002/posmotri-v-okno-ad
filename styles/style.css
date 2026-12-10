@@ -1,10 +1,8 @@
-/* =========================================
-   БАЗОВЫЕ НАСТРОЙКИ
-   ========================================= */
+/* Базовый сброс */
 *,
 *::before,
 *::after {
-  box-sizing: border-box;
+  box-sizing: border-box; /* padding и border входят в ширину/высоту */
 }
 
 body {
@@ -16,79 +14,75 @@ body {
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  overflow-x: hidden; /* Убираем горизонтальный скролл */
+  overflow-x: hidden;
 }
 
-/* =========================================
-   ЛЕЙАУТ (Видео слева, карточки справа)
-   ========================================= */
+/* Общая обертка страницы */
 .page {
   display: flex;
   justify-content: center;
   width: 100%;
-  max-width: 1400px; /* Ограничиваем максимальную ширину страницы */
+  max-width: 1400px; /* чтобы на широких экранах не растягивалось */
 }
 
+/* Главный контейнер: левая колонка с видео, правая с карточками */
 .content {
   display: flex;
-  flex-direction: row; 
-  align-items: flex-end; /* Выравниваем по нижнему краю */
-  gap: 40px; /* Отступ между видео и карточками */
+  flex-direction: row; /* видео слева, карточки справа */
+  align-items: flex-end; /* низ видео и форма — на одной линии */
+  gap: 40px;
   width: 100%;
   padding: 20px;
 }
 
-/* ЛЕВАЯ КОЛОНКА (Видео + Форма) - .result */
+/* 
+  Левая колонка (video + form). 
+  flex: 0 0 70% — жестко 70% ширины, не сжимается и не растягивается.
+*/
 .result {
   display: flex;
   flex-direction: column;
-  /* ЖЕСТКО: занимает 70% ширины */
-  flex: 0 0 70%; 
-  min-width: 0;
+  flex: 0 0 70%;
+  min-width: 0; /* разрешает элементу сжиматься меньше контента, спасает от поломки сетки */
 }
 
-/* ПРАВАЯ КОЛОНКА (Заголовок + Карточки) - .content__details */
+/* Правая колонка (заголовок + карточки) */
 .content__details {
   display: flex;
   flex-direction: column;
-  /* ЖЕСТКО: занимает 25% ширины (оставшееся место) */
-  flex: 0 0 25%; 
+  flex: 0 0 25%;
   min-width: 0;
 }
 
-/* =========================================
-   ВИДЕО (Растягиваем на всю ширину левой колонки)
-   ========================================= */
+/* Контейнер видео */
 .result__video-container {
   width: 100%;
-  aspect-ratio: 16 / 9; /* Сохраняем пропорции */
-  position: relative;
+  aspect-ratio: 16 / 9; /* современная замена хаку с padding-top */
+  position: relative; /* чтобы прелоадер встал ровно поверх видео */
   background-color: #333;
-  margin-bottom: 20px; /* Отступ до формы */
+  margin-bottom: 20px;
 }
 
 .result__video-container video {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: cover; /* заполняет контейнер, обрезая лишнее, сохраняя пропорции */
   display: block;
 }
 
-/* =========================================
-   ФОРМА ПОИСКА (Исправлено)
-   ========================================= */
+/* Форма поиска */
 .search-form {
   display: flex;
   flex-direction: row;
   align-items: flex-end;
   justify-content: space-between;
-  width: 110%;
+  width: 100%;
   gap: 20px;
-  flex-wrap: wrap; 
+  flex-wrap: wrap; /* разрешаем перенос, если не хватает места */
 }
 
 .search-form__fieldset {
-  border: none;
+  border: none; /* сбрасываем стандартную рамку */
   padding: 0;
   margin: 0;
   display: flex;
@@ -102,17 +96,22 @@ body {
   margin: 0;
 }
 
+/* Поле ввода */
 .search-form__textfield {
   border: none;
-  border-bottom: 1px solid #fff;
+  border-bottom: 1px solid #fff; /* только нижняя граница, как в макете */
   color: #fff;
   background-color: transparent;
-  appearance: none;
+  appearance: none; /* убираем стандартные стили браузера */
   font-size: 18px;
   padding: 5px 0;
   outline: none;
   width: 100%;
-  min-width: 200px;
+  min-width: 0; /* чтобы поле могло сжиматься и не выдавливать кнопку */
+}
+
+.search-form__textfield::placeholder {
+  color: rgba(255, 255, 255, 0.7);
 }
 
 .search-form__checkbox-list {
@@ -125,13 +124,17 @@ body {
   align-items: center;
   gap: 8px;
   cursor: pointer;
-  white-space: nowrap;
+  white-space: nowrap; /* текст в лейбле не переносится */
 }
 
 .search-form__label-text {
   font-size: 18px;
 }
 
+/* 
+  Стандартный паттерн скрытия для доступности. 
+  Элемент не виден, но скринридеры его читают.
+*/
 .visually-hidden {
   position: absolute;
   inline-size: 1px;
@@ -142,17 +145,19 @@ body {
   white-space: nowrap;
 }
 
+/* Кастомный чекбокс */
 .search-form__pseudo-checkbox {
   width: 18px;
   height: 18px;
   border: 1px solid #fff;
-  padding: 2px;
+  padding: 2px; /* отступ между рамкой и заливкой */
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 }
 
+/* Заливка внутри чекбокса. По умолчанию невидима */
 .search-form__pseudo-checkbox::after {
   content: '';
   display: block;
@@ -162,19 +167,31 @@ body {
   opacity: 0;
 }
 
+/* Когда нативный чекбокс выбран, соседний псевдочекбокс получает заливку */
 .search-form__checkbox:checked + .search-form__pseudo-checkbox::after {
   opacity: 1;
 }
 
-.search-form__submit-button {
-  width: 180px;
-  height: 40px;
-  flex-shrink: 0;
+/* 
+  Обводка лейбла при фокусе на поле или чекбоксе. 
+  :focus-visible срабатывает только при навигации с клавиатуры — это правильный подход для доступности.
+  :has() позволяет стилизовать родителя в зависимости от состояния потомка.
+*/
+.search-form__label:has(.search-form__textfield:focus-visible),
+.search-form__label:has(.search-form__checkbox:focus-visible) {
+  outline: 1px solid #fff;
+  outline-offset: 2px;
 }
 
-/* =========================================
-   ПРАВАЯ КОЛОНКА (Заголовок, Карточки)
-   ========================================= */
+/* Кнопка «Найти» — фиксированная ширина, не сжимается */
+.search-form__submit-button {
+  width: 250px;
+  height: 45px;
+  flex-shrink: 0;
+  margin-left: auto; /* прижимаем к правому краю */
+}
+
+/* Заголовок */
 .title {
   font-family: 'Oswald', sans-serif;
   font-size: 54px;
@@ -188,17 +205,18 @@ body {
   color: #545454;
 }
 
-/* Контейнер для списка карточек */
+/* Контейнер со списком карточек */
 .content__list-container {
-  height: 440px; /* Фиксированная высота для скролла */
-  overflow-y: auto;
+  height: 440px;
+  overflow-y: auto; /* скролл, если карточки не влезают */
   padding-right: 10px;
   display: flex;
   flex-direction: column;
+  position: relative; /* чтобы прелоадер встал ровно в этот блок */
 }
 
 .content__list {
-  list-style: none;
+  list-style: none; /* убираем маркеры списка */
   margin: 0;
   padding: 0;
   display: flex;
@@ -211,6 +229,7 @@ body {
   padding: 0;
 }
 
+/* Ссылка-обертка карточки: текст слева, картинка справа */
 .content__card-link {
   display: flex;
   flex-direction: row;
@@ -222,13 +241,18 @@ body {
   gap: 15px;
 }
 
+/* Контейнер с текстом занимает все свободное место */
 .content__video-card-description-container {
   flex-grow: 1;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  overflow: hidden; /* чтобы текст не вылезал */
 }
 
+/* 
+  Обрезка длинного названия города с троеточием. 
+  white-space: nowrap + overflow: hidden + text-overflow: ellipsis — классическая связка.
+*/
 .content__video-card-title {
   font-family: 'Oswald', sans-serif;
   font-size: 24px;
@@ -240,6 +264,7 @@ body {
   text-overflow: ellipsis;
 }
 
+/* Ограничение описания двумя строками */
 .content__video-card-description {
   font-size: 14px;
   line-height: 1.2;
@@ -250,6 +275,7 @@ body {
   overflow: hidden;
 }
 
+/* Картинка карточки — не сжимается, если текста слишком много */
 .content__video-card-thumbnail {
   width: 120px;
   height: 70px;
@@ -257,9 +283,7 @@ body {
   flex-shrink: 0;
 }
 
-/* =========================================
-   КНОПКИ И СОСТОЯНИЯ
-   ========================================= */
+/* Базовые стили кнопок */
 .button {
   border: 1px solid #fff;
   color: #fff;
@@ -278,11 +302,13 @@ body {
   flex-shrink: 0;
 }
 
+/* Состояния кнопок */
 .button:hover { text-decoration: underline; }
 .button:active { background-color: #545454; color: #fff; }
-.button:focus { outline: none; }
-.button:focus-visible { outline: 1px solid #fff; outline-offset: 2px; }
+.button:focus { outline: none; } /* убираем стандартную обводку */
+.button:focus-visible { outline: 1px solid #fff; outline-offset: 2px; } /* обводка только для клавиатуры */
 
+/* Состояния карточек */
 .content__card-link:hover .content__video-card-title,
 .content__card-link:hover .content__video-card-description {
   text-decoration: underline;
@@ -297,17 +323,6 @@ body {
   outline-offset: 2px;
 }
 
+/* Кастомный скроллбар для списка карточек */
 .content__list-container::-webkit-scrollbar { width: 4px; }
 .content__list-container::-webkit-scrollbar-thumb { background-color: #545454; }
-
-/* =========================================
-   ПРЕЛОАДЕРЫ
-   ========================================= */
-.result__video-container,
-.content__list-container {
-  position: relative; 
-}
-  flex-shrink: 0; /* Запрещаем сжиматься */
-  /* ИЗМЕНЕНИЕ: Прижимаем кнопку к правому краю */
-  margin-left: auto; 
-}
