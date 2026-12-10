@@ -16,7 +16,7 @@ body {
   justify-content: center;
   align-items: center;
   min-height: 100vh;
-  overflow-x: hidden;
+  overflow-x: hidden; /* Убираем горизонтальный скролл */
 }
 
 /* =========================================
@@ -26,14 +26,14 @@ body {
   display: flex;
   justify-content: center;
   width: 100%;
-  max-width: 1600px; /* Максимальная ширина страницы */
+  max-width: 1400px; /* Ограничиваем максимальную ширину страницы */
 }
 
 .content {
   display: flex;
   flex-direction: row; 
-  align-items: flex-end; /* Прижимаем к низу */
-  gap: 40px;
+  align-items: flex-end; /* Выравниваем по нижнему краю */
+  gap: 40px; /* Отступ между видео и карточками */
   width: 100%;
   padding: 20px;
 }
@@ -42,8 +42,8 @@ body {
 .result {
   display: flex;
   flex-direction: column;
-  /* Жестко задаем ширину: 65% от контейнера */
-  flex: 0 0 65%; 
+  /* ЖЕСТКО: занимает 70% ширины */
+  flex: 0 0 70%; 
   min-width: 0;
 }
 
@@ -51,20 +51,20 @@ body {
 .content__details {
   display: flex;
   flex-direction: column;
-  /* Оставшиеся 35% минус отступ */
-  flex: 1; 
+  /* ЖЕСТКО: занимает 25% ширины (оставшееся место) */
+  flex: 0 0 25%; 
   min-width: 0;
 }
 
 /* =========================================
-   ВИДЕО (Растягиваем на всю ширину .result)
+   ВИДЕО (Растягиваем на всю ширину левой колонки)
    ========================================= */
 .result__video-container {
   width: 100%;
   aspect-ratio: 16 / 9; /* Сохраняем пропорции */
   position: relative;
   background-color: #333;
-  margin-bottom: 20px;
+  margin-bottom: 20px; /* Отступ до формы */
 }
 
 .result__video-container video {
@@ -75,7 +75,7 @@ body {
 }
 
 /* =========================================
-   ФОРМА ПОИСКА (Внутри .result под видео)
+   ФОРМА ПОИСКА
    ========================================= */
 .search-form {
   display: flex;
@@ -301,13 +301,9 @@ body {
 .content__list-container::-webkit-scrollbar-thumb { background-color: #545454; }
 
 /* =========================================
-   ПОЗИЦИОНИРОВАНИЕ ПРЕЛОАДЕРОВ (Шаг 8)
+   ПРЕЛОАДЕРЫ
    ========================================= */
 .result__video-container,
 .content__list-container {
-  position: relative; /* Чтобы прелоадеры вставали ровно в эти блоки */
-}
-.button:focus-visible {
-  outline: 1px solid #fff;
-  outline-offset: 2px;
+  position: relative; 
 }
