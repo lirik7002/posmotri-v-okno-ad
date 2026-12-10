@@ -18,7 +18,7 @@ body {
 }
 
 /* =========================================
-   ОБЩИЙ ЛЕЙАУТ
+   ОБЩИЙ ЛЕЙАУТ (Сделали видео шире)
    ========================================= */
 .page {
   display: flex;
@@ -30,8 +30,8 @@ body {
 .content {
   display: flex;
   align-items: flex-end;
-  gap: 40px; /* Расстояние между левой и правой частью */
-  width: 1200px;
+  gap: 40px;
+  width: 1400px; /* Увеличили общую ширину контейнера */
   max-width: 95%;
 }
 
@@ -40,14 +40,14 @@ body {
   display: flex;
   flex-direction: column;
   gap: 20px;
-  width: 780px;
+  width: 900px; /* Сделали видео значительно шире (было 780) */
 }
 
 /* Правая колонка (Заголовок + Список) */
 .result {
   display: flex;
   flex-direction: column;
-  width: 360px;
+  width: 400px; /* Чуть расширили правую колонку */
 }
 
 /* =========================================
@@ -55,7 +55,7 @@ body {
    ========================================= */
 .result__video-container {
   width: 100%;
-  height: 440px;
+  height: 500px; /* Увеличили высоту пропорционально */
   position: relative;
 }
 
@@ -71,7 +71,7 @@ body {
    ========================================= */
 .title {
   font-family: 'Oswald', sans-serif;
-  font-size: 54px;
+  font-size: 60px; /* Чуть увеличили заголовок */
   line-height: 1.05;
   margin: 0 0 20px 0;
   text-transform: uppercase;
@@ -84,17 +84,16 @@ body {
 }
 
 /* =========================================
-   КАРТОЧКИ ВИДЕО (Правая колонка)
+   КАРТОЧКИ ВИДЕО (Жесткая фиксация)
    ========================================= */
 .content__list-container {
-  height: 480px;
+  height: 520px; /* Подогнали под высоту видео */
   overflow-y: auto;
   position: relative;
-  /* Убираем стандартные отступы у списка */
-  padding-right: 10px;
+  padding-right: 15px;
 }
 
-/* Кастомизация скроллбара */
+/* Скроллбар */
 .content__list-container::-webkit-scrollbar {
   width: 4px;
 }
@@ -103,28 +102,31 @@ body {
   border-radius: 2px;
 }
 
+/* Убираем маркеры списка (точки) */
 .content__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 15px;
-  /* Убираем маркеры списка (точки) */
-  list-style: none;
+  gap: 20px; /* Отступ между карточками */
+}
+
+.content__list-item {
   margin: 0;
   padding: 0;
 }
 
-.content__list-item {
-  padding: 0;
-}
-
-/* ССЫЛКА (обертка карточки) */
+/* Ссылка-обертка карточки */
 .content__card-link {
-  display: flex;
+  display: flex !important; /* Принудительно делаем флексом */
+  flex-direction: row !important; /* Текст слева, картинка справа */
+  align-items: center !important;
+  justify-content: space-between !important;
   text-decoration: none;
   color: #fff;
-  gap: 15px; /* Отступ между текстом и картинкой */
-  align-items: center;
   width: 100%;
+  gap: 15px;
   outline: none;
 }
 
@@ -140,19 +142,19 @@ body {
 /* Название города */
 .content__video-card-title {
   font-family: 'Oswald', sans-serif;
-  font-size: 24px;
+  font-size: 26px;
   font-weight: 700;
   margin: 0 0 5px 0;
   text-transform: uppercase;
   white-space: nowrap;
   overflow: hidden;
-  text-overflow: ellipsis; /* Добавляет троеточие, если текст не влезает */
+  text-overflow: ellipsis;
   line-height: 1.1;
 }
 
-/* Описание (время суток) */
+/* Описание */
 .content__video-card-description {
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.2;
   margin: 0;
   display: -webkit-box;
@@ -161,35 +163,32 @@ body {
   overflow: hidden;
 }
 
-/* Картинка */
+/* Картинка (жестко фиксируем размеры) */
 .content__video-card-thumbnail {
-  width: 120px;
-  height: 70px;
-  object-fit: cover;
+  width: 140px !important; /* Фиксированная ширина */
+  height: 80px !important; /* Фиксированная высота */
+  object-fit: cover !important;
   object-position: center;
-  flex-shrink: 0; /* Запрещаем картинке сжиматься */
+  flex-shrink: 0 !important; /* Запрещаем сжиматься */
+  display: block;
 }
 
 /* =========================================
    СОСТОЯНИЯ КАРТОЧЕК
    ========================================= */
-/* Текущая выбранная карточка (если фон не нужен, оставьте transparent) */
 .content__card-link_current {
   background-color: transparent;
 }
 
-/* Наведение */
 .content__card-link:hover .content__video-card-title,
 .content__card-link:hover .content__video-card-description {
   text-decoration: underline;
 }
 
-/* Активное состояние (клик) */
 .content__card-link:active .content__video-card-title {
   color: #545454;
 }
 
-/* Фокус (для доступности) */
 .content__card-link:focus-visible {
   outline: 1px solid #fff;
   outline-offset: 2px;
@@ -219,10 +218,9 @@ body {
   font-weight: 400;
   font-size: 18px;
   margin: 0;
-  font-family: 'Fira Sans Condensed', sans-serif;
 }
 
-/* Текстовое поле */
+/* Поле ввода */
 .search-form__textfield {
   border: none;
   border-bottom: 1px solid #fff;
@@ -256,14 +254,12 @@ body {
 
 .search-form__label-text {
   font-size: 18px;
-  transition: text-decoration 0.2s;
 }
 
 .search-form__label:hover .search-form__label-text {
   text-decoration: underline;
 }
 
-/* Скрываем стандартные элементы (для доступности) */
 .visually-hidden {
   position: absolute;
   inline-size: 1px;
@@ -274,7 +270,7 @@ body {
   white-space: nowrap;
 }
 
-/* Кастомный чекбокс */
+/* Псевдочекбокс */
 .search-form__pseudo-checkbox {
   width: 18px;
   height: 18px;
@@ -299,12 +295,7 @@ body {
   opacity: 1;
 }
 
-/* Обводка при фокусе */
-.search-form__label:has(.search-form__textfield:focus-visible) {
-  outline: 1px solid #fff;
-  outline-offset: 2px;
-}
-
+.search-form__label:has(.search-form__textfield:focus-visible),
 .search-form__label:has(.search-form__checkbox:focus-visible) {
   outline: 1px solid #fff;
   outline-offset: 2px;
@@ -328,12 +319,16 @@ body {
   width: 180px;
   height: 40px;
   align-self: flex-end;
+  /* Добавляем отступ, чтобы кнопка не прилипала к чекбоксам */
+  margin-left: 20px; 
 }
 
+/* Кнопка "Показать еще" - жестко ставим вниз правой колонки */
 .more-button {
   width: 100%;
   height: 40px;
-  margin-top: 15px;
+  margin-top: 15px; /* Отступ от последней карточки */
+  flex-shrink: 0;
 }
 
 .button:hover {
