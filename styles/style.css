@@ -18,7 +18,7 @@ body {
 }
 
 /* =========================================
-   ОБЩИЙ ЛЕЙАУТ (Сделали видео шире)
+   ОБЩИЙ ЛЕЙАУТ (Исправлено соотношение)
    ========================================= */
 .page {
   display: flex;
@@ -29,34 +29,38 @@ body {
 
 .content {
   display: flex;
-  align-items: flex-end;
+  align-items: flex-end; /* Выравниваем низ видео и низ формы */
   gap: 40px;
-  width: 1400px; /* Увеличили общую ширину контейнера */
+  width: 1200px; /* Стандартная ширина макета */
   max-width: 95%;
 }
 
-/* Левая колонка (Видео + Форма) */
+/* Левая колонка (Видео + Форма). Занимает 2 части из 3 */
 .content__details {
   display: flex;
   flex-direction: column;
   gap: 20px;
-  width: 900px; /* Сделали видео значительно шире (было 780) */
+  flex: 2; /* Видео в два раза шире правой колонки */
+  min-width: 0; /* Защита от переполнения */
 }
 
-/* Правая колонка (Заголовок + Список) */
+/* Правая колонка (Заголовок + Список). Занимает 1 часть из 3 */
 .result {
   display: flex;
   flex-direction: column;
-  width: 400px; /* Чуть расширили правую колонку */
+  flex: 1; 
+  min-width: 0;
 }
 
 /* =========================================
-   ВИДЕО
+   ВИДЕО (Пропорциональное сжатие)
    ========================================= */
 .result__video-container {
   width: 100%;
-  height: 500px; /* Увеличили высоту пропорционально */
+  /* Используем aspect-ratio вместо фиксированной высоты, чтобы видео не плющилось */
+  aspect-ratio: 16 / 9; 
   position: relative;
+  background-color: #333; /* Фон, пока грузится видео */
 }
 
 .result__video-container video {
@@ -71,7 +75,7 @@ body {
    ========================================= */
 .title {
   font-family: 'Oswald', sans-serif;
-  font-size: 60px; /* Чуть увеличили заголовок */
+  font-size: 54px;
   line-height: 1.05;
   margin: 0 0 20px 0;
   text-transform: uppercase;
@@ -84,13 +88,13 @@ body {
 }
 
 /* =========================================
-   КАРТОЧКИ ВИДЕО (Жесткая фиксация)
+   КАРТОЧКИ ВИДЕО
    ========================================= */
 .content__list-container {
-  height: 520px; /* Подогнали под высоту видео */
+  height: 440px; /* Высота подогнана под высоту видео */
   overflow-y: auto;
   position: relative;
-  padding-right: 15px;
+  padding-right: 10px;
 }
 
 /* Скроллбар */
@@ -102,14 +106,13 @@ body {
   border-radius: 2px;
 }
 
-/* Убираем маркеры списка (точки) */
 .content__list {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 20px; /* Отступ между карточками */
+  gap: 15px;
 }
 
 .content__list-item {
@@ -119,10 +122,10 @@ body {
 
 /* Ссылка-обертка карточки */
 .content__card-link {
-  display: flex !important; /* Принудительно делаем флексом */
-  flex-direction: row !important; /* Текст слева, картинка справа */
-  align-items: center !important;
-  justify-content: space-between !important;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
   text-decoration: none;
   color: #fff;
   width: 100%;
@@ -142,7 +145,7 @@ body {
 /* Название города */
 .content__video-card-title {
   font-family: 'Oswald', sans-serif;
-  font-size: 26px;
+  font-size: 24px;
   font-weight: 700;
   margin: 0 0 5px 0;
   text-transform: uppercase;
@@ -154,7 +157,7 @@ body {
 
 /* Описание */
 .content__video-card-description {
-  font-size: 16px;
+  font-size: 14px;
   line-height: 1.2;
   margin: 0;
   display: -webkit-box;
@@ -163,13 +166,13 @@ body {
   overflow: hidden;
 }
 
-/* Картинка (жестко фиксируем размеры) */
+/* Картинка */
 .content__video-card-thumbnail {
-  width: 140px !important; /* Фиксированная ширина */
-  height: 80px !important; /* Фиксированная высота */
-  object-fit: cover !important;
+  width: 120px;
+  height: 70px;
+  object-fit: cover;
   object-position: center;
-  flex-shrink: 0 !important; /* Запрещаем сжиматься */
+  flex-shrink: 0;
   display: block;
 }
 
@@ -231,7 +234,8 @@ body {
   font-size: 18px;
   padding: 5px 0;
   outline: none;
-  width: 240px;
+  width: 100%; /* Поле тянется по ширине формы */
+  max-width: 240px;
 }
 
 .search-form__textfield::placeholder {
@@ -319,15 +323,13 @@ body {
   width: 180px;
   height: 40px;
   align-self: flex-end;
-  /* Добавляем отступ, чтобы кнопка не прилипала к чекбоксам */
   margin-left: 20px; 
 }
 
-/* Кнопка "Показать еще" - жестко ставим вниз правой колонки */
 .more-button {
   width: 100%;
   height: 40px;
-  margin-top: 15px; /* Отступ от последней карточки */
+  margin-top: 15px;
   flex-shrink: 0;
 }
 
